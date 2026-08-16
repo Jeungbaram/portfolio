@@ -1,235 +1,1102 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>최진우 | Backend Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>최진우 | 백엔드 & AI 연동 개발자 포트폴리오</title>
+    <!-- Pretendard 폰트 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-    
+    <!-- FontAwesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         :root {
-            --primary-color: #212529;
-            --accent-color: #0d6efd;
-            --bg-color: #f4f6f8;
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-subtle: #eff6ff;
+            --accent-border: #bfdbfe;
+            --bg-main: #f8fafc;
             --card-bg: #ffffff;
-            --text-main: #343a40;
-            --text-muted: #6c757d;
+            --card-subtle: #f8fafc;
+            --text-title: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --tag-bg: #ffffff;
+            --tag-border: #cbd5e1;
+            --code-bg: #0f172a;
+            --code-header: #1e293b;
+            --code-text: #e2e8f0;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+            --warning-bg: #fffbeb;
+            --warning-border: #fef3c7;
+            --warning-text: #92400e;
+            --nav-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        [data-theme="dark"] {
+            --primary: #f8fafc;
+            --primary-light: #cbd5e1;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-subtle: #1e293b;
+            --accent-border: #1e3a8a;
+            --bg-main: #0b0f19;
+            --card-bg: #111827;
+            --card-subtle: #1e293b;
+            --text-title: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #374151;
+            --tag-bg: #1f2937;
+            --tag-border: #4b5563;
+            --code-bg: #030712;
+            --code-header: #111827;
+            --code-text: #e5e7eb;
+            --success-bg: #064e3b;
+            --success-border: #047857;
+            --success-text: #6ee7b7;
+            --warning-bg: #451a03;
+            --warning-border: #78350f;
+            --warning-text: #fde68a;
+            --nav-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
         html { scroll-behavior: smooth; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Pretendard', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
-        
-        /* 우측 세로 고정 내비게이션 바 */
-        .right-nav {
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.65;
+            word-break: keep-all;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* 우측 플로팅 네비게이션 (데스크톱) */
+        .side-nav {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(0, -50%);
-            margin-left: 470px;
+            margin-left: 490px;
             background: var(--card-bg);
             padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border: 1px solid #e9ecef;
+            border-radius: 14px;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
             z-index: 1000;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 8px;
             min-width: 180px;
+            transition: all 0.25s ease;
         }
-        .right-nav-title {
+        .side-nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+        .side-nav-title {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .theme-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-body);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background-color: var(--accent-subtle);
+        }
+
+        .side-nav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .side-nav a:hover, .side-nav a.active {
+            color: var(--accent);
+            background-color: var(--accent-subtle);
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+            margin-bottom: 50px;
+        }
+
+        /* 헤더 / 프로필 */
+        header {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 50px 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-subtle);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--text-title);
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+        .hero-subtitle {
+            font-size: 1.22rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .summary-box {
+            background-color: var(--card-subtle);
+            border-left: 4px solid var(--accent);
+            padding: 18px 22px;
+            border-radius: 0 10px 10px 0;
+            color: var(--text-body);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.92rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-body);
+        }
+        .contact-item i {
+            color: var(--accent);
+            width: 18px;
+            text-align: center;
+        }
+        .contact-item a {
+            color: var(--text-title);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .contact-item a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* 카드 공통 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 42px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 35px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-title-group h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text-title);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .project-period {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 6px;
+            display: block;
+        }
+        .project-tag-pill {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background-color: var(--accent-subtle);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* 라이브 링크 버튼 그룹 & 마이크로 인터랙션 */
+        .link-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff !important;
+            border: 1px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+        }
+        .btn-secondary {
+            background-color: var(--card-bg);
+            color: var(--text-title);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--card-subtle);
+            border-color: var(--text-muted);
+            transform: translateY(-1px);
+        }
+
+        .project-summary {
+            font-size: 1.02rem;
+            color: var(--text-body);
+            line-height: 1.75;
+            margin-bottom: 25px;
+        }
+
+        /* 역할 분담 비교 박스 (내 역할 vs 팀원 역할) */
+        .role-split-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+        .role-box {
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+        .role-box.my-role {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+        }
+        .role-box.team-role {
+            background-color: var(--card-subtle);
+            border: 1px solid var(--border-color);
+        }
+        .role-box-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .my-role .role-box-title { color: var(--success-text); font-size: 0.95rem; }
+        .team-role .role-box-title { color: var(--text-muted); font-size: 0.9rem; }
+        .role-list {
+            margin-left: 16px;
+            color: var(--text-body);
+        }
+        .role-list li { margin-bottom: 6px; }
+
+        /* 아키텍처 흐름 도식 (Flow Box) */
+        .arch-flow-box {
+            background-color: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+        }
+        .arch-flow-title {
             font-size: 0.85rem;
             color: var(--text-muted);
             font-weight: 700;
-            margin-bottom: 5px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #dee2e6;
-            padding-bottom: 8px;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        .right-nav a { 
-            text-decoration: none; 
-            color: var(--primary-color); 
-            font-weight: 600; 
-            font-size: 0.95rem; 
-            transition: all 0.2s; 
-            display: block;
-            padding: 5px 0;
+        .arch-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
         }
-        .right-nav a:hover { 
-            color: var(--accent-color); 
-            padding-left: 5px;
+        .arch-step-node {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-title);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 140px;
+            justify-content: center;
+        }
+        .arch-step-arrow {
+            color: var(--text-muted);
+            font-size: 0.8rem;
         }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
-        section { scroll-margin-top: 60px; margin-bottom: 70px; }
+        /* 멘토 피드백 3단 Before/After 박스 */
+        .feedback-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .matrix-col {
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .matrix-col.before {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+        [data-theme="dark"] .matrix-col.before {
+            background-color: #450a0a;
+            border-color: #7f1d1d;
+            color: #fca5a5;
+        }
+        .matrix-col.feedback {
+            background-color: var(--accent-subtle);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+        }
+        .matrix-col.after {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
+        }
+        .matrix-title {
+            font-weight: 800;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .matrix-desc {
+            font-size: 0.86rem;
+            color: var(--text-body);
+        }
 
-        /* 프로필 영역 */
-        header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid #dee2e6; }
-        .hero-title { font-size: 2.8rem; font-weight: 800; color: var(--primary-color); margin-bottom: 10px; letter-spacing: -1px; }
-        .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 25px; font-weight: 600; }
-        .quote { font-size: 1rem; color: #495057; background: #e9ecef; display: inline-block; padding: 12px 24px; border-radius: 6px; margin-bottom: 30px; font-weight: 500;}
-        
-        .profile-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 0.95rem; }
-        .profile-info span { color: #555; }
-        .profile-info a { color: var(--primary-color); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--primary-color); padding-bottom: 2px;}
-        .profile-info a:hover { color: var(--accent-color); border-color: var(--accent-color); }
+        /* 테스트 가이드 박스 */
+        .test-guide-box {
+            background-color: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 30px;
+        }
+        .test-guide-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--warning-text);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .test-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+        }
+        .test-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .step-num {
+            background-color: #f59e0b;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
 
-        /* 프로젝트 카드 영역 */
-        .card { background: var(--card-bg); border-radius: 12px; padding: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #e9ecef; }
-        
-        .project-title { font-size: 2rem; font-weight: 800; color: var(--primary-color); margin-bottom: 10px; letter-spacing: -0.5px; }
-        .project-meta { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; display: block; }
-        .project-desc { font-size: 1.05rem; margin-bottom: 30px; color: #333; line-height: 1.7; }
-        
-        .info-box { background-color: #f8f9fa; border-left: 4px solid var(--primary-color); border-radius: 0 6px 6px 0; padding: 25px; margin-bottom: 35px; }
-        .info-box h5 { font-size: 1.1rem; margin-bottom: 15px; color: var(--primary-color); font-weight: 700; }
-        
-        .btn-live { display: inline-block; background-color: var(--primary-color); color: #fff; padding: 10px 24px; border-radius: 4px; text-decoration: none; font-weight: 600; margin-right: 10px; margin-bottom: 15px; font-size: 0.95rem; transition: background 0.2s; }
-        .btn-live:hover { background-color: var(--accent-color); }
-        .btn-outline { background-color: #fff; color: var(--primary-color); border: 1px solid var(--primary-color); }
-        .btn-outline:hover { background-color: #f8f9fa; color: var(--primary-color); }
+        /* 계정 정보 배지 박스 */
+        .account-badge-box {
+            background-color: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-body);
+        }
+        .account-badge-box code {
+            background: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--accent);
+        }
 
-        .section-sub { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); margin: 35px 0 15px 0; border-bottom: 2px solid #e9ecef; padding-bottom: 8px; }
-        
-        .content-list { margin-left: 20px; font-size: 0.95rem; color: #444; }
-        .content-list li { margin-bottom: 10px; }
-        .content-list strong { color: var(--primary-color); }
+        .section-sub {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin: 30px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-sub::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .content-list {
+            margin-left: 18px;
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+        .content-list li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        .content-list strong {
+            color: var(--text-title);
+        }
 
         /* 기술 스택 그리드 */
-        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
-        .tech-category { background: #fff; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; }
-        .tech-category h4 { font-size: 0.9rem; color: #495057; margin-bottom: 10px; font-weight: 700; }
-        .tag { display: inline-block; background: #e9ecef; color: #343a40; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
-
-        /* 아코디언 코드 영역 */
-        .accordion { background-color: #f1f3f5; color: var(--primary-color); cursor: pointer; padding: 15px 20px; width: 100%; border: none; border-radius: 6px; text-align: left; font-size: 1rem; font-weight: 700; margin-top: 15px; transition: 0.2s; }
-        .accordion:hover { background-color: #e2e6ea; }
-        .panel { padding: 0 15px; background-color: white; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.85rem; margin: 15px 0; overflow-x: auto; line-height: 1.5; border: 1px solid #333;}
-        .code-comment { color: #6a9955; }
-        .code-keyword { color: #569cd6; }
-        .code-string { color: #ce9178; }
-
-        @media (max-width: 1300px) {
-            .right-nav {
-                position: relative;
-                top: 0;
-                left: 0;
-                transform: none;
-                margin: 0 auto 30px auto;
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                max-width: 900px;
-                padding: 15px;
-            }
-            .right-nav-title { display: none; }
-            .right-nav a { padding: 5px 15px; }
-            .right-nav a:hover { padding-left: 15px; }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 15px 0 25px 0;
         }
+        .tech-category {
+            background: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .tech-category h5 {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--text-title);
+            border: 1px solid var(--tag-border);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        /* 트러블슈팅 카드 */
+        .troubleshoot-card {
+            background: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
+        .troubleshoot-card .ts-title {
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ts-item { margin-bottom: 6px; }
+        .ts-label {
+            font-weight: 700;
+            color: var(--primary-light);
+            display: inline-block;
+            min-width: 45px;
+        }
+
+        /* 아코디언 코드 영역 & 복사 버튼 */
+        .accordion {
+            background-color: var(--card-subtle);
+            color: var(--text-title);
+            cursor: pointer;
+            padding: 14px 20px;
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion:hover {
+            background-color: var(--border-color);
+        }
+        .accordion::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.8rem;
+            transition: transform 0.25s ease;
+        }
+        .accordion.active::after {
+            transform: rotate(180deg);
+        }
+        .panel {
+            background-color: var(--code-bg);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0 0 8px 8px;
+        }
+        .code-container {
+            position: relative;
+        }
+        .code-header-bar {
+            background-color: var(--code-header);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            font-family: 'Consolas', monospace;
+            border-bottom: 1px solid #334155;
+        }
+        .btn-copy {
+            background: none;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        .btn-copy:hover {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        pre {
+            background: transparent;
+            color: var(--code-text);
+            padding: 16px 20px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.84rem;
+            overflow-x: auto;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .code-comment { color: #859900; }
+        .code-keyword { color: #93c5fd; font-weight: 600; }
+        .code-string { color: #fdba74; }
+
+        /* 핵심 강점 그리드 */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .strength-item {
+            background: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .strength-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--accent-subtle);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+        }
+        .strength-item h4 {
+            font-size: 1.05rem;
+            color: var(--text-title);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .strength-item p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        /* 타임라인 (교육 및 자격) */
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+        .timeline-title {
+            font-weight: 700;
+            color: var(--text-title);
+            font-size: 1rem;
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .timeline-desc {
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 반응형 스타일 */
+        @media (max-width: 1320px) {
+            .side-nav {
+                position: sticky;
+                top: 0;
+                transform: none;
+                margin: 0 0 24px 0;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                max-width: 100%;
+                padding: 10px 16px;
+                border-radius: 0 0 12px 12px;
+                background: var(--card-bg);
+                -webkit-overflow-scrolling: touch;
+            }
+            .side-nav-header {
+                border-bottom: none;
+                padding-bottom: 0;
+                margin-bottom: 0;
+                margin-right: 8px;
+            }
+            .side-nav-title { display: none; }
+            .side-nav a { padding: 6px 12px; font-size: 0.85rem; }
+        }
+
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.2rem; }
-            .card { padding: 30px 20px; }
+            .container { padding: 16px 14px 60px; }
+            header, .card { padding: 24px 18px; border-radius: 12px; }
+            .hero-title { font-size: 1.9rem; }
+            .hero-subtitle { font-size: 1.05rem; }
+            .project-title-group h3 { font-size: 1.45rem; }
+            .role-split-container { grid-template-columns: 1fr; }
+            .feedback-matrix { grid-template-columns: 1fr; }
+            .link-actions { width: 100%; }
+            .btn-action { width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; }
+            .arch-steps { flex-direction: column; align-items: stretch; }
+            .arch-step-arrow { transform: rotate(90deg); margin: 4px auto; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 우측 네비게이션 -->
-    <nav class="right-nav">
-        <div class="right-nav-title">Navigation</div>
-        <a href="#profile">Profile</a>
-        <a href="#project-haksik">학식목장</a>
-        <a href="#project-jangbogo">장보고</a>
-    </nav>
+<!-- 상단/우측 네비게이션 (모바일에서는 상단 스티키 바로 동작) -->
+<nav class="side-nav">
+    <div class="side-nav-header">
+        <div class="side-nav-title">Navigation</div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="다크/라이트 모드 전환">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+    <a href="#about"><i class="fa-regular fa-user"></i> About</a>
+    <a href="#skills"><i class="fa-solid fa-code"></i> Skills</a>
+    <a href="#project-haksik"><i class="fa-solid fa-utensils"></i> 학식목장</a>
+    <a href="#project-jangbogo"><i class="fa-solid fa-basket-shopping"></i> 장보고</a>
+    <a href="#experience"><i class="fa-regular fa-calendar-check"></i> Experience</a>
+</nav>
 
-    <div class="container">
-        <!-- Profile Header -->
-        <header id="profile">
-            <h1 class="hero-title">최진우</h1>
-            <h2 class="hero-subtitle">경력직 신입의 자세로 실질적인 가치를 만드는 백엔드 개발자</h2>
-            <div class="quote">"조직에 스며들어 명확한 기준을 세우고, 선배들의 피드백을 빠르게 흡수하여 실무에 적용합니다."</div>
-            
-            <div class="profile-info">
-                <span>Location: 서울 노원구</span>
-                <span>Email: chlwlsdn1215@gmail.com</span>
-                <span>Education: 인덕대학교 컴퓨터전자공학과 / 대우능력개발원 수료</span>
-                <span>Certification: 정보처리산업기사</span>
-                <a href="#" target="_blank">GitHub Repository</a>
+<div class="container">
+
+    <!-- 01. About Me (헤더) -->
+    <header id="about">
+        <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Ready to Blend & Build</div>
+        <h1 class="hero-title">최진우</h1>
+        <h2 class="hero-subtitle">구조를 이해하고, 피드백을 구현하는 백엔드 개발자</h2>
+        
+        <div class="summary-box">
+            <strong>"회사의 구조와 방향성에 합류합니다."</strong><br>
+            독단적으로 코딩하기보다 팀원의 피드백을 이해하고 실무에 적용하는 유연함을 지녔습니다.
+            컴퓨터전자공학 전공을 통해 다진 시스템 이해도와 대우능력개발원의 집중 실무 과정을 기반으로, AI 모델 연동 및 안정적인 백엔드 REST API를 구현합니다.
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Email: <a href="mailto:chlwlsdn1215@gmail.com">chlwlsdn1215@gmail.com</a></span>
             </div>
-        </header>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>Phone: 010-5765-3404</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Location: 서울시 노원구</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-brands fa-github"></i>
+                <span><a href="https://github.com/eokeon" target="_blank" rel="noopener noreferrer">github.com/eokeon</a></span>
+                <i class="fa-brands fa-github"></i>
+                <span><a href="https://github.com/project-mokjang/haksik" target="_blank" rel="noopener noreferrer">github.com/mokjang</a></span>
+            </div>
+        </div>
+    </header>
 
-        <!-- Project: 학식목장 -->
-        <section id="project-haksik">
-            <div class="card">
-                <h3 class="project-title">학식목장 (Haksik-Mokjang)</h3>
-                <span class="project-meta">Gemini LLM과 실시간 위치 기반 기술을 융합한 하이퍼로컬 O2O 플랫폼 | 2026.05 ~ 2026.06</span>
-                
-                <p class="project-desc">
-                    대학가 주변의 학생 매칭과 지역 상권을 연결하는 O2O 백엔드 서비스를 개발했습니다. 특히 유저 신고부터 관리자 제재로 이어지는 다단계 권한 승인 워크플로우를 설계하며 시스템 상태 제어의 복잡성을 다루었고, 이 과정에서 현직 멘토님의 아키텍처 조언을 수용하여 LLM 연동 효율성을 개선했습니다.
-                </p>
+    <!-- 02. 내가 증명하는 핵심 역량 (신입이지만 갖춘 유연성과 실행력) -->
+    <section id="core-strengths">
+        <div class="card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-title); margin-bottom: 6px;">Core Competencies</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">3가지 실무 태도와 강점</p>
 
-                <div class="info-box">
-                    <h5>Live Service & Repository</h5>
-                    <a href="hakkmok.pe.kr" target="_blank" class="btn-live">Live Demo 접속</a>
-                    <a href="https://github.com/your-id/haksik-mokjang" target="_blank" class="btn-live btn-outline">GitHub 저장소</a>
-                    
-                    <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">* 데모 계정 (비밀번호 1234 공통)</p>
-                    <ul style="list-style: none; display: flex; gap: 15px; font-size: 0.9rem; margin-top: 5px;">
-                        <li><strong>일반유저:</strong> user01</li>
-                        <li><strong>매장점주:</strong> owner01</li>
-                        <li><strong>관리자:</strong> admin</li>
+            <div class="strength-grid">
+                <div class="strength-item">
+                    <div class="strength-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                    <h4>유연함과 포괄성</h4>
+                    <p>내 코드만 고집하지 않고, 팀의 구조와 데이터 흐름을 먼저 파악하여 이질감 없이 시스템에 통합합니다.</p>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h4>빠른 피드백 흡수와 구현</h4>
+                    <p>현직 멘토링과 코드 리뷰를 거치며 디렉션의 의도를 캐치하고, 전환해 냈습니다.</p>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h4>기준을 세우는 협업</h4>
+                    <p>데이터 구조 충돌이 발생했을 때 회의를통해 공통 JSON 명세서를 수립하고, Git 브랜치 전략으로 충돌 없는 배포를 해냈습니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. 기술 스택 (Skills) -->
+    <section id="skills">
+        <div class="card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-title); margin-bottom: 6px;">Technical Skills</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 15px;">실제 프로젝트에서 설계하고 구현해 본 기술 스택입니다.</p>
+
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h5>Backend & Core</h5>
+                    <div class="tech-tags">
+                        <span class="tag">Java 21</span>
+                        <span class="tag">Spring Boot 3.5</span>
+                        <span class="tag">Spring Data JPA</span>
+                        <span class="tag">QueryDSL 5.0</span>
+                        <span class="tag">REST API</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h5>AI & Real-Time</h5>
+                    <div class="tech-tags">
+                        <span class="tag">Spring AI</span>
+                        <span class="tag">Google Gemini LLM</span>
+                        <span class="tag">Vision OCR</span>
+                        <span class="tag">SSE (Server-Sent Events)</span>
+                        <span class="tag">WebSocket</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h5>Database & Cloud</h5>
+                    <div class="tech-tags">
+                        <span class="tag">MariaDB / MySQL</span>
+                        <span class="tag">AWS EC2</span>
+                        <span class="tag">AWS S3</span>
+                        <span class="tag">AWS RDS</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h5>DevOps & Tools</h5>
+                    <div class="tech-tags">
+                        <span class="tag">Git / GitHub (Git-Flow)</span>
+                        <span class="tag">Postman</span>
+                        <span class="tag">HTML / CSS / JS</span>
+                        <span class="tag">C++ / Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. 프로젝트 1 : 학식목장 -->
+    <section id="project-haksik">
+        <div class="card">
+            <div class="card-header">
+                <div class="project-title-group">
+                    <h3>학식목장 (Haksik-Mokjang) <span class="project-tag-pill">팀 프로젝트 / 4인</span></h3>
+                    <span class="project-period"><i class="fa-regular fa-clock"></i> 2026.05 ~ 2026.06 (대우능력개발원)</span>
+                </div>
+                <!-- 라이브 서버 및 깃허브 바로가기 -->
+                <div class="link-actions">
+                    <a href="http://hakkmok.pe.kr" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo 접속
+                    </a>
+                    <a href="https://github.com/project-mokjang/haksik" target="_blank" rel="noopener noreferrer" class="btn-action btn-secondary">
+                        <i class="fa-brands fa-github"></i> GitHub 저장소
+                    </a>
+                </div>
+            </div>
+
+            <p class="project-summary">
+                대학가 주변의 학생 밥친구 매칭과 지역 상권을 연결하는 하이퍼로컬 O2O 백엔드 플랫폼입니다.
+                <strong>점주(Owner) 도메인</strong>, <strong>커뮤니티(Community)</strong>, <strong>신고(Report) 및 다단계 제재 워크플로우</strong>, <strong>SSE 실시간 알림</strong>을 전담하여 설계 및 구현했습니다.
+            </p>
+
+            <!-- 아키텍처 흐름 도식 -->
+            <div class="arch-flow-box">
+                <div class="arch-flow-title"><i class="fa-solid fa-diagram-project"></i> 시스템 데이터 흐름 (Data Flow)</div>
+                <div class="arch-steps">
+                    <div class="arch-step-node"><i class="fa-solid fa-mobile-screen"></i> Client Web</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-server"></i> Spring Boot (EC2)</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-robot"></i> Gemini LLM / SSE</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-database"></i> MariaDB (JPA/QueryDSL)</div>
+                </div>
+            </div>
+
+            <!-- 역할 분담 명시 -->
+            <div class="role-split-container">
+                <div class="role-box my-role">
+                    <div class="role-box-title"><i class="fa-solid fa-circle-check"></i> 나의 역할</div>
+                    <ul class="role-list">
+                        <li><strong>점주 도메인 (Owner):</strong> 매장 정보/메뉴 등록, 점주 전용 공지 및 리뷰 관리 API</li>
+                        <li><strong>커뮤니티 (Community):</strong> 게시글 CRUD, No-Offset 페이징, 익명 작성 처리</li>
+                        <li><strong>신고 & 제재 워크플로우:</strong> 신고 접수 &rarr; 관리자 검토 &rarr; 다단계 제재 상태머신 설계</li>
+                        <li><strong>알림 시스템 (Notification):</strong> SSE 기반 단방향 실시간 알림 파이프라인 구축</li>
                     </ul>
                 </div>
+                <div class="role-box team-role">
+                    <div class="role-box-title"><i class="fa-solid fa-users"></i> 팀원 영역</div>
+                    <ul class="role-list">
+                        <li><strong>매칭 & 채팅:</strong> 학생 밥친구 O2O 매칭 및 WebSocket 1:1 채팅</li>
+                        <li><strong>위치 & 상권:</strong> 반경 기반 상권 지도 탐색 (Naver Map 연동)</li>
+                        <li><strong>인증 & 프론트:</strong> 회원가입/로그인 및 웹 UI 레이아웃 구현</li>
+                    </ul>
+                </div>
+            </div>
 
-                <h4 class="section-sub">주요 담당 역할 & 성과</h4>
-                <ul class="content-list">
-                    <li><strong>다단계 권한 및 알림 설계:</strong> 유저 신고 접수, 관리자 검토, 최종 제재로 이어지는 상태 변화 로직 설계 및 SSE 기반 실시간 알림 연동.</li>
-                    <li><strong>멘토링 피드백 수용 및 고도화:</strong> 외부 API(Gemini LLM) 연동 과정에서 발생한 응답 지연 문제를 현직 멘토의 코드 리뷰를 거쳐 프롬프트를 고도화하고 비동기 호출로 전환하여 해결.</li>
-                    <li><strong>인프라 및 서버 배포:</strong> AWS EC2 내 Java, Tomcat, MariaDB 단일 노드를 직접 프로비저닝하여 서비스 배포망 구축.</li>
-                </ul>
+            <!-- 멘토 피드백 Before / Feedback / After -->
+            <div class="feedback-matrix">
+                <div class="matrix-col before">
+                    <div class="matrix-title"><i class="fa-solid fa-triangle-exclamation"></i> Before</div>
+                    <div class="matrix-desc">LLM 동기식 호출로 응답 대기 시간(3초+) 지연 및 비정형 출력으로 파싱 실패 발생</div>
+                </div>
+                <div class="matrix-col feedback">
+                    <div class="matrix-title"><i class="fa-solid fa-lightbulb"></i> Mentor Feedback</div>
+                    <div class="matrix-desc">"외부 API 호출은 비동기 파이프라인으로 전환하고, 프롬프트에 JSON 출력 스키마를 강제하라"</div>
+                </div>
+                <div class="matrix-col after">
+                    <div class="matrix-title"><i class="fa-solid fa-circle-check"></i> After (개선 성과)</div>
+                    <div class="matrix-desc">비동기 처리로 사용자 체감 지연 대폭 단축, 정형 JSON 파싱 에러율 0% 달성</div>
+                </div>
+            </div>
 
-                <h4 class="section-sub">사용 기술 스택</h4>
-                <div class="tech-grid">
-                    <div class="tech-category">
-                        <h4>Backend & DB</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Java 21</span> <span class="tag">Spring Boot 3.5</span>
-                            <span class="tag">MariaDB</span> <span class="tag">QueryDSL 5.0</span>
-                        </div>
+            <!-- 체험 가이드 -->
+            <div class="test-guide-box">
+                <div class="test-guide-header">
+                    <i class="fa-solid fa-flask-vial"></i> 담당 기능 체험 가이드 (How to Test)
+                </div>
+                <div class="test-steps">
+                    <div class="test-step-item">
+                        <span class="step-num">1</span>
+                        <span><code>user01</code> 로그인 &rarr; [커뮤니티] 탭에서 게시글 열람 후 부적절한 게시글 <strong>'신고'</strong> 접수</span>
                     </div>
-                    <div class="tech-category">
-                        <h4>Real-time & AI</h4>
-                        <div class="tech-tags">
-                            <span class="tag">WebSocket</span> <span class="tag">SSE</span>
-                            <span class="tag">Gemini API</span>
-                        </div>
+                    <div class="test-step-item">
+                        <span class="step-num">2</span>
+                        <span><code>admin</code> 로그인 &rarr; [관리자 페이지]에서 접수된 신고 내역 확인 후 <strong>'제재 승인'</strong> 처리</span>
                     </div>
-                    <div class="tech-category">
-                        <h4>Infra & Others</h4>
-                        <div class="tech-tags">
-                            <span class="tag">AWS EC2</span> <span class="tag">Naver Map API</span>
-                        </div>
+                    <div class="test-step-item">
+                        <span class="step-num">3</span>
+                        <span><code>owner01</code> 로그인 &rarr; [점주 전용 페이지]에서 내 매장 정보 및 메뉴 수정 기능 확인</span>
                     </div>
                 </div>
+                <div class="account-badge-box">
+                    <span>• 일반유저: <code>user01</code> (PW: <code>1234</code>)</span>
+                    <span>• 매장점주: <code>owner01</code> (PW: <code>1234</code>)</span>
+                    <span>• 관리자: <code>admin</code> (PW: <code>1234</code>)</span>
+                </div>
+            </div>
 
-                <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
-                <ul class="content-list">
-                    <li><strong>대용량 조회 최적화:</strong> 커뮤니티 데이터 누적 시 발생하는 오프셋 기반 슬로우 쿼리를 방지하기 위해 <code>lt(lastPostId)</code> 기반의 <strong>No-Offset 페이징</strong> 및 DTO 직접 조회 방식을 도입하여 응답 속도 개선.</li>
-                    <li><strong>SSE 연결 안정성 확보:</strong> 구독 초기 503 타임아웃 에러를 방지하기 위해 Dummy 데이터 전송 로직을 추가하고, ConcurrentHashMap을 통해 세션 누수를 방어.</li>
-                </ul>
+            <h4 class="section-sub">주요 구현 역할</h4>
+            <ul class="content-list">
+                <li><strong>점주(Owner) 전용 관리 API 설계:</strong> 매장 기본 정보, 대표 메뉴 등록/수정, 점주 공지사항 작성을 지원하는 REST API 설계 및 점주 권한 인가 처리.</li>
+                <li><strong>다단계 상태 승인 워크플로우 설계:</strong> 신고 접수 &rarr; 임시 조치 &rarr; 관리자 검토 &rarr; 최종 제재로 이어지는 상태 머신(State Machine) 비즈니스 로직을 구축하여 시스템 일관성 유지.</li>
+                <li><strong>SSE(Server-Sent Events) 단방향 실시간 알림:</strong> 폴링(Polling) 방식의 불필요한 트래픽 낭비를 줄이고 사용자 매칭 및 상태 변화를 즉시 스트리밍으로 전달.</li>
+                <li><strong>멘토링 피드백 기반 LLM 비동기 연동:</strong> Gemini LLM 연동 시 발생하는 외부 API 응답 지연을 방어하기 위해 프롬프트 구조화 및 비동기 처리 적용.</li>
+                <li><strong>클라우드 인프라 프로비저닝:</strong> AWS EC2 인스턴스 환경에서 Java, Spring Boot, MariaDB 서비스를 직접 구성하고 배포 운영.</li>
+            </ul>
 
-                <button class="accordion">코드 확인: QueryDSL 성능 최적화 구현부</button>
-                <div class="panel">
-<pre><code><span class="code-comment">// Entity 조회가 아닌 DTO Direct Projection 및 No-Offset을 통한 메모리 최적화</span>
-<span class="code-keyword">public</span> List&lt;PostListResponse&gt; searchPosts(BoardType boardType, Long schoolId, PostCategory category, 
+            <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
+            <div class="troubleshoot-card">
+                <div class="ts-title"><i class="fa-solid fa-wrench"></i> 1. 대용량 데이터 누적 시 슬로우 쿼리 방지 (No-Offset)</div>
+                <div class="ts-item"><span class="ts-label">[문제]</span> 커뮤니티 데이터가 늘어남에 따라 기존 오프셋 기반 페이징(Offset Paging)의 조회 지연 발생</div>
+                <div class="ts-item"><span class="ts-label">[해결]</span> QueryDSL을 활용해 <code>lt(lastPostId)</code> 기반의 <strong>No-Offset 페이징</strong> 및 <strong>DTO Direct Projection</strong>을 적용하여 불필요한 엔티티 로딩 오버헤드 제거</div>
+                <div class="ts-item"><span class="ts-label">[성과]</span> 데이터 건수 증가와 무관하게 균일한 페이징 응답 속도 확보 및 메모리 점유율 개선</div>
+            </div>
+
+            <div class="troubleshoot-card">
+                <div class="ts-title"><i class="fa-solid fa-wrench"></i> 2. SSE 연결 초기 타임아웃 및 세션 누수 방어</div>
+                <div class="ts-item"><span class="ts-label">[문제]</span> SSE 구독 초기 503 Service Unavailable 타임아웃 에러 및 비정상 종료 시 세션 누수 위험</div>
+                <div class="ts-item"><span class="ts-label">[해결]</span> 연결 생성 직후 더미(Dummy) 이벤트 전송 로직을 구성하고, <code>ConcurrentHashMap</code> 기반의 안전한 Emitter 라이프사이클 관리 핸들러 구현</div>
+                <div class="ts-item"><span class="ts-label">[성과]</span> 클라이언트 연결 성공률 100% 확보 및 실시간 알림 도달 안정화</div>
+            </div>
+
+            <button class="accordion">코드 보기: QueryDSL DTO 직접 조회 및 No-Offset 페이징</button>
+            <div class="panel">
+                <div class="code-container">
+                    <div class="code-header-bar">
+                        <span><i class="fa-regular fa-file-code"></i> PostQueryRepositoryImpl.java (QueryDSL)</span>
+                        <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+<pre><code><span class="code-comment">// Entity 전체를 메모리에 올리지 않고 필요한 필드만 DTO로 직접 프로젝션하여 성능 최적화</span>
+<span class="code-keyword">public</span> List&lt;PostListResponse&gt; searchPosts(BoardType boardType, Long schoolId, PostCategory category,
                                           String keyword, Long lastPostId, <span class="code-keyword">int</span> pageSize, String loginId) {
     <span class="code-keyword">return</span> queryFactory
         .select(Projections.constructor(PostListResponse.<span class="code-keyword">class</span>,
             post.postId, post.category, post.title,
-            <span class="code-comment">// CaseBuilder: DB 조회 시 조건 분기를 즉시 처리하여 애플리케이션 연산 축소</span>
+            <span class="code-comment">// CaseBuilder: 애플리케이션 연산 대신 DB 레벨에서 조건별 익명 처리</span>
             <span class="code-keyword">new</span> CaseBuilder().when(post.anonymousYn.eq(<span class="code-string">"Y"</span>)).then(<span class="code-string">"익명"</span>).otherwise(userProfile.nickname),
             post.viewCount, post.createdAt
         ))
@@ -237,8 +1104,8 @@
         .join(post.member, member)
         .where(
             post.status.eq(PostStatus.ACTIVE),
-            ltPostId(lastPostId),      <span class="code-comment">// No-Offset 페이징 필터</span>
-            eqBoardType(boardType), 
+            ltPostId(lastPostId),      <span class="code-comment">// No-Offset 페이징 핵심 조건식 (인덱스 스캔)</span>
+            eqBoardType(boardType),
             containsKeyword(keyword)
         )
         .orderBy(post.postId.desc())
@@ -247,85 +1114,129 @@
 }</code></pre>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Project: 장보고 -->
-        <section id="project-jangbogo">
-            <div class="card">
-                <h3 class="project-title">장보고 (Jangbogo)</h3>
-                <span class="project-meta">영수증 OCR 인식 기반 식재료 관리 및 맞춤형 레시피 추천 시스템 | 2026.07 ~ 2026.08</span>
-                
-                <p class="project-desc">
-                    자취생 및 1인 가구를 위해 냉장고 속 식재료 기반의 레시피 추천 및 커뮤니티를 제공하는 백엔드 서비스입니다. 커뮤니티 모듈과 관리자 모듈 설계를 전담하며, 팀 내 데이터 규격 합의를 이끌어내 이종 데이터(공공 API & UGC) 통합을 최적화했습니다.
-                </p>
-
-                <div class="info-box">
-                    <h5>Repository & 담당 역할</h5>
-                    <a href="https://github.com/eokeon/Jangbogo" target="_blank" class="btn-live btn-outline" style="margin-bottom: 0;">GitHub 저장소</a>
-                    <p style="margin-top: 15px; font-size: 0.95rem; color: #555;">
-                        * <strong>담당 파트:</strong> 커뮤니티 도메인 (게시글, 스크랩 로직), 관리자 도메인 (대시보드 통계 API, 신고/블라인드 처리)
-                    </p>
+    <!-- 05. 프로젝트 2 : 장보고 -->
+    <section id="project-jangbogo">
+        <div class="card">
+            <div class="card-header">
+                <div class="project-title-group">
+                    <h3>장보고 (Jangbogo) <span class="project-tag-pill">팀 프로젝트 / 4인</span></h3>
+                    <span class="project-period"><i class="fa-regular fa-clock"></i> 2026.07 ~ 2026.08 (대우능력개발원)</span>
                 </div>
+                <!-- 라이브 서버 및 깃허브 바로가기 -->
+                <div class="link-actions">
+                    <a href="http://3.34.181.28:9090/" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo 접속
+                    </a>
+                    <a href="https://github.com/eokeon/Jangbogo" target="_blank" rel="noopener noreferrer" class="btn-action btn-secondary">
+                        <i class="fa-brands fa-github"></i> GitHub 저장소
+                    </a>
+                </div>
+            </div>
 
-                <h4 class="section-sub">주요 담당 역할 & 성과</h4>
-                <ul class="content-list">
-                    <li><strong>이종 데이터 통합 규격 합의:</strong> 공공 API 데이터와 유저 작성 레시피의 JSON 구조 불일치 문제를 해결하기 위해, 팀 회의를 주도하여 단일 표준 DTO 명세서를 정의하고 소통의 기준을 확립.</li>
-                    <li><strong>커뮤니티 및 스크랩 연동:</strong> 유저가 작성한 레시피 등록 처리 및 타 유저의 레시피를 내 레시피북으로 수집하는 비즈니스 로직 설계.</li>
-                    <li><strong>관리자 대시보드 모니터링:</strong> 일별 가입자, 외부 API 동기화 건수 등 핵심 지표를 모니터링할 수 있는 Admin 통계 API 구현.</li>
-                    <li><strong>안전한 협업과 브랜치 전략:</strong> 기능 통합 시 메인 서버 충돌을 막기 위해 팀원과 합의한 Git 브랜치 전략(통합 테스트 브랜치 운영)을 도입하여 병합 충돌을 제어.</li>
-                </ul>
+            <p class="project-summary">
+                자취생과 1인 가구를 위한 영수증 OCR 인식 기반 식재료 관리 및 맞춤형 AI 레시피 추천 스마트 냉장고 시스템입니다.
+                <strong>관리자(Admin) 대시보드 및 통계</strong>, <strong>커뮤니티(Community)</strong>, <strong>공공 API & DB 통합 레시피 매칭 엔진</strong>을 전담하여 설계 및 구현했습니다.
+            </p>
 
-                <h4 class="section-sub">사용 기술 스택</h4>
-                <div class="tech-grid">
-                    <div class="tech-category">
-                        <h4>Backend & Framework</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Java 21</span> <span class="tag">Spring Boot 3.5</span>
-                            <span class="tag">Spring Data JPA</span> <span class="tag">MariaDB</span>
-                        </div>
+            <!-- 아키텍처 흐름 도식 -->
+            <div class="arch-flow-box">
+                <div class="arch-flow-title"><i class="fa-solid fa-diagram-project"></i> 시스템 데이터 흐름 (Data Flow)</div>
+                <div class="arch-steps">
+                    <div class="arch-step-node"><i class="fa-solid fa-camera"></i> 영수증 OCR / 유저</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-server"></i> Spring Boot (JPA)</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-shuffle"></i> Two-Track 통합 엔진</div>
+                    <div class="arch-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="arch-step-node"><i class="fa-solid fa-utensils"></i> 맞춤 레시피 추천</div>
+                </div>
+            </div>
+
+            <!-- 역할 분담 명시 -->
+            <div class="role-split-container">
+                <div class="role-box my-role">
+                    <div class="role-box-title"><i class="fa-solid fa-circle-check"></i> 나의 역할</div>
+                    <ul class="role-list">
+                        <li><strong>관리자 도메인 (Admin):</strong> 대시보드 통계 지표(가입/활동량) 집계 API, 회원 제재 관리</li>
+                        <li><strong>커뮤니티 도메인:</strong> 유저 레시피 등록, 냉장고 레시피북 스크랩, 댓글/추천 로직</li>
+                        <li><strong>이종 데이터 통합 매칭:</strong> 공공 API(식약처) & 내부 DB 레시피를 단일 DTO로 통합 정규화</li>
+                        <li><strong>Git 브랜치 협업 주도:</strong> 기능 브랜치 및 통합 테스트 브랜치 운영으로 병합 충돌 방지</li>
+                    </ul>
+                </div>
+                <div class="role-box team-role">
+                    <div class="role-box-title"><i class="fa-solid fa-users"></i> 팀원 영역</div>
+                    <ul class="role-list">
+                        <li><strong>영수증 OCR 파싱:</strong> Google Vision OCR 영수증 이미지 텍스트 인식</li>
+                        <li><strong>식재료 인벤토리:</strong> 냉장고 식재료 유통기한 D-day 계산 및 재고 관리</li>
+                        <li><strong>인증 & 보안:</strong> Spring Security 기반 로그인/JWT 토큰 발급</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 체험 가이드 -->
+            <div class="test-guide-box">
+                <div class="test-guide-header">
+                    <i class="fa-solid fa-flask-vial"></i> 담당 기능 체험 가이드 (How to Test)
+                </div>
+                <div class="test-steps">
+                    <div class="test-step-item">
+                        <span class="step-num">1</span>
+                        <span>[레시피] 탭 접속 &rarr; 보유 재료(예: 양파, 계란) 입력 시 <strong>공공 API와 유저 레시피가 통합 추천</strong>되는 화면 확인</span>
                     </div>
-                    <div class="tech-category">
-                        <h4>AI & External API</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Spring AI</span> <span class="tag">식품안전나라 API</span>
-                            <span class="tag">Google Vision OCR</span>
-                        </div>
+                    <div class="test-step-item">
+                        <span class="step-num">2</span>
+                        <span>[커뮤니티] 탭 접속 &rarr; 유저가 등록한 레시피 열람 후 <strong>'내 레시피북으로 스크랩'</strong> 기능 수행</span>
                     </div>
-                    <div class="tech-category">
-                        <h4>Architecture & Collaboration</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Git Flow</span> <span class="tag">Spring Security</span>
-                            <span class="tag">JWT</span>
-                        </div>
+                    <div class="test-step-item">
+                        <span class="step-num">3</span>
+                        <span>[관리자 대시보드] 접속 &rarr; 일별 가입자 통계 그래프 및 시스템 연동 모니터링 확인</span>
                     </div>
                 </div>
+            </div>
 
-                <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
-                <ul class="content-list">
-                    <li>
-                        <strong>외부 API와 내부 데이터 표준화 (어댑터 패턴 응용):</strong><br>
-                        - <strong>상황/원인:</strong> 식약처 공공 API의 비표준 키값과 내부 DB 엔티티 간 구조가 달라 추천 로직 연동에 실패함.<br>
-                        - <strong>해결:</strong> 공통 데이터 인터페이스 <code>RecipeMatchingDto</code>를 정의하고, API 응답 데이터를 가공하는 모듈과 DB 데이터를 가공하는 모듈을 <strong>투트랙(Two-Track) 병합 구조</strong>로 설계하여 알고리즘 결합도를 낮춤.
-                    </li>
-                    <li>
-                        <strong>브랜치 병합 시 하위 호환성 유지:</strong><br>
-                        - <strong>상황/원인:</strong> 커뮤니티와 추천 기능 병합 시 <code>develop</code> 브랜치의 기존 서비스 호출 코드가 깨질 위험 존재.<br>
-                        - <strong>해결:</strong> 기존 메서드 시그니처를 보존하는 오버로딩(Overloading) 기법을 활용하여 메인 서버 장애 없이 안전하게 통합 완료.
-                    </li>
-                </ul>
+            <h4 class="section-sub">주요 구현</h4>
+            <ul class="content-list">
+                <li><strong>이종 데이터 통합 규격 합의 및 표준화:</strong> 공공 API 데이터와 유저 작성 레시피의 JSON 구조 불일치를 해결하기 위해 팀 회의를 주도하여 단일 표준 DTO를 수립하고 추천 알고리즘을 단일 파이프라인으로 일원화.</li>
+                <li><strong>커뮤니티 & 유저 스크랩 로직 구축:</strong> 유저가 등록한 맞춤형 레시피를 개인 냉장고 레시피북으로 수집하고 재료 일치율을 계산하는 백엔드 로직 설계.</li>
+                <li><strong>관리자 대시보드 모니터링 API:</strong> 일별 가입자 통계, 외부 API 동기화 로그 등을 추적하는 관리자용 집계 API 구현.</li>
+                <li><strong>Git 브랜치 협업 전략 주도:</strong> 기능별 개발 브랜치와 통합 테스트 브랜치를 분리 운영하여 메인 서버 배포 시 충돌 위험을 원천 차단.</li>
+            </ul>
 
-                <button class="accordion">코드 확인: 이종 데이터(API + DB) 투트랙 병합 로직</button>
-                <div class="panel">
-<pre><code><span class="code-comment">// 외부 API와 내부 커뮤니티 DB 레시피를 하나의 통합 규격(RecipeMatchingDto)으로 합치는 마스터 메서드</span>
-<span class="code-keyword">public</span> List&lt;RecipeMatchingDto&gt; getMatchedRecipes(String mainIngredient, List&lt;String&gt; userFridgeIngredients, 
+            <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
+            <div class="troubleshoot-card">
+                <div class="ts-title"><i class="fa-solid fa-wrench"></i> 1. 공공 API vs 자체 DB 이종 데이터 통합 (어댑터 패턴 응용)</div>
+                <div class="ts-item"><span class="ts-label">[문제]</span> 식약처 공공 API의 비표준 키값과 내부 DB 엔티티 간 구조가 달라 추천 알고리즘 연동 시 파싱 오류 빈발</div>
+                <div class="ts-item"><span class="ts-label">[해결]</span> 공통 인터페이스 <code>RecipeMatchingDto</code>를 설계하고, 외부 데이터와 내부 데이터를 각각 표준 규격으로 변환하는 **투트랙(Two-Track) 병합 구조** 도입</div>
+                <div class="ts-item"><span class="ts-label">[성과]</span> 추천 엔진의 데이터 결합도를 대폭 낮추고, 추후 신규 레시피 소스가 추가되어도 기존 로직 변경 없이 확장 가능한 유연성 확보</div>
+            </div>
+
+            <div class="troubleshoot-card">
+                <div class="ts-title"><i class="fa-solid fa-wrench"></i> 2. 통합 브랜치 병합 시 하위 호환성 유지</div>
+                <div class="ts-item"><span class="ts-label">[문제]</span> 커뮤니티 모듈과 추천 기능 병합 시 <code>develop</code> 브랜치의 기존 서비스 호출 코드가 깨질 위험 발생</div>
+                <div class="ts-item"><span class="ts-label">[해결]</span> 메서드 오버로딩(Overloading)을 적용해 기존 호출 규격을 보존하면서 신규 기능을 점진적으로 반영</div>
+                <div class="ts-item"><span class="ts-label">[성과]</span> 통합 테스트 브랜치에서 충돌 0건으로 안전하게 병합 완료</div>
+            </div>
+
+            <button class="accordion">코드 보기: 이종 데이터(API + DB) 투트랙 병합 로직</button>
+            <div class="panel">
+                <div class="code-container">
+                    <div class="code-header-bar">
+                        <span><i class="fa-regular fa-file-code"></i> RecipeService.java</span>
+                        <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+<pre><code><span class="code-comment">// 외부 API와 내부 커뮤니티 DB 레시피를 하나의 표준 규격(RecipeMatchingDto)으로 취합하는 마스터 메서드</span>
+<span class="code-keyword">public</span> List&lt;RecipeMatchingDto&gt; getMatchedRecipes(String mainIngredient, List&lt;String&gt; userFridgeIngredients,
                                                  List&lt;String&gt; userAllergies, Long memberId) {
     <span class="code-comment">// Track 1: 외부 공공 API 검색 및 표준 DTO 변환</span>
     List&lt;RecipeMatchingDto&gt; apiMatchedList = getMatchedFromApi(mainIngredient, userFridgeIngredients, userAllergies);
-    
+
     <span class="code-comment">// Track 2: 내부 DB 유저 스크랩 레시피 검색 및 표준 DTO 변환</span>
     List&lt;RecipeMatchingDto&gt; dbMatchedList = getMatchedFromDb(mainIngredient, userFridgeIngredients, userAllergies, memberId);
 
-    <span class="code-comment">// 두 파트의 결과를 하나의 추천 풀로 통합 후 일치율 순 정렬</span>
+    <span class="code-comment">// 두 데이터 소스의 결과를 하나의 풀로 통합 후 일치율(Match Rate) 기준으로 정렬</span>
     List&lt;RecipeMatchingDto&gt; finalList = <span class="code-keyword">new</span> ArrayList&lt;&gt;();
     finalList.addAll(apiMatchedList);
     finalList.addAll(dbMatchedList);
@@ -336,24 +1247,130 @@
 }</code></pre>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </div>
+    <!-- 06. 교육 및 자격 (Education & Certifications) - 알바 항목 제외 -->
+    <section id="experience">
+        <div class="card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-title); margin-bottom: 20px;">Education & Experience</h3>
 
-    <!-- 스크립트: 아코디언 제어 -->
-    <script>
-        var acc = document.getElementsByClassName("accordion");
-        for (var i = 0; i < acc.length; i++) {
-            acc[i].addEventListener("click", function() {
-                this.classList.toggle("active");
-                var panel = this.nextElementSibling;
-                if (panel.style.maxHeight) {
-                    panel.style.maxHeight = null;
-                } else {
-                    panel.style.maxHeight = panel.scrollHeight + "px";
-                } 
-            });
+            <div class="timeline-item">
+                <div class="timeline-title">대우능력개발원 - AI 연동 웹 서비스 및 백엔드 개발자 양성과정</div>
+                <div class="timeline-date">2025.11 ~ 2026.08 (이수 완료)</div>
+                <div class="timeline-desc">
+                    Java/Spring Boot REST API 설계, AWS 인프라 구성, Spring AI 및 LLM 연동, GitHub 기반 애자일 협업 프로젝트 수행
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">인덕대학교 컴퓨터전자공학과</div>
+                <div class="timeline-date">2022.03 ~ 재학중 (학점: 3.9 / 4.5)</div>
+                <div class="timeline-desc">
+                    하드웨어 및 임베디드 기초, C++/자료구조, 소프트웨어 공학, 캡스톤 디자인을 통한 융합 프로젝트 수행
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">정보처리산업기사 취득</div>
+                <div class="timeline-date">2026.06 (한국산업인력공단)</div>
+                <div class="timeline-desc">
+                    데이터베이스, 소프트웨어 설계 및 개발 표준 지식 검증
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 최진우 (Choi Jin-woo). Built with Vanilla HTML/CSS & Java Spring Boot.</p>
+        <p style="margin-top: 5px; color: var(--text-muted);">본 포트폴리오 웹페이지는 실제 배포된 서비스 및 Git 저장소와 연동되어 있습니다.</p>
+    </footer>
+
+</div>
+
+<!-- 인터랙션 스크립트 -->
+<script>
+    // 1. 아코디언 토글
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach(acc => {
+        acc.addEventListener("click", function() {
+            this.classList.toggle("active");
+            const panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+    });
+
+    // 2. 코드 복사 기능
+    function copyCode(btn) {
+        const codeBlock = btn.closest('.code-container').querySelector('pre code');
+        if (!codeBlock) return;
+        
+        navigator.clipboard.writeText(codeBlock.innerText).then(() => {
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            btn.style.borderColor = '#10b981';
+            btn.style.color = '#10b981';
+            setTimeout(() => {
+                btn.innerHTML = originalHtml;
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy text: ', err);
+        });
+    }
+
+    // 3. 다크/라이트 모드 테마 토글
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const htmlEl = document.documentElement;
+
+    // 저장된 테마 불러오기
+    const savedTheme = localStorage.getItem('portfolio-theme') || 
+                       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(newTheme);
+    });
+
+    function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('portfolio-theme', theme);
+        if (theme === 'dark') {
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun" style="color: #f59e0b;"></i>';
+        } else {
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
         }
-    </script>
+    }
+
+    // 4. 스크롤 시 사이드 네비게이션 액티브 표시
+    const navLinks = document.querySelectorAll('.side-nav a');
+    const sections = document.querySelectorAll('section, header');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 130;
+            if (window.pageYOffset >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
 </body>
 </html>
