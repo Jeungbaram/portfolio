@@ -16,83 +16,75 @@
             --text-muted: #6c757d;
         }
 
+        html { scroll-behavior: smooth; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Pretendard', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        body { font-family: 'Pretendard', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
         
-        .container { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }
-        
-        /* 1. 상단 프로필 영역 (깔끔한 자기소개) */
-        header { text-align: center; margin-bottom: 40px; }
+        /* 우측 세로 고정 내비게이션 바 */
+        .right-nav {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(0, -50%);
+            margin-left: 470px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 180px;
+        }
+        .right-nav-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 8px;
+        }
+        .right-nav a { 
+            text-decoration: none; 
+            color: var(--primary-color); 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            transition: all 0.2s; 
+            display: block;
+            padding: 5px 0;
+        }
+        .right-nav a:hover { 
+            color: var(--accent-color); 
+            padding-left: 5px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        section { scroll-margin-top: 60px; margin-bottom: 70px; }
+
+        /* 프로필 영역 */
+        header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid #dee2e6; }
         .hero-title { font-size: 2.8rem; font-weight: 800; color: var(--primary-color); margin-bottom: 10px; letter-spacing: -1px; }
         .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 25px; font-weight: 600; }
-        .quote { font-size: 1rem; color: #495057; background: #e9ecef; display: inline-block; padding: 12px 24px; border-radius: 6px; margin-bottom: 25px; font-weight: 500;}
+        .quote { font-size: 1rem; color: #495057; background: #e9ecef; display: inline-block; padding: 12px 24px; border-radius: 6px; margin-bottom: 30px; font-weight: 500;}
         
         .profile-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 0.95rem; }
         .profile-info span { color: #555; }
         .profile-info a { color: var(--primary-color); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--primary-color); padding-bottom: 2px;}
         .profile-info a:hover { color: var(--accent-color); border-color: var(--accent-color); }
 
-        /* 2. 프로젝트 슬라이더 (Carousel) 영역 */
-        .slider-wrapper {
-            position: relative;
-            width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            background: var(--card-bg);
-            overflow: hidden;
-            border: 1px solid #dee2e6;
-        }
-
-        .slider-track {
-            display: flex;
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-            align-items: flex-start; /* 슬라이드별 높이 변화 대응 */
-        }
-
-        .slide {
-            min-width: 100%;
-            padding: 50px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .slide.active { opacity: 1; }
-
-        /* 슬라이더 컨트롤 (좌우 화살표) */
-        .slider-btn {
-            position: absolute;
-            top: 40px;
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            color: var(--primary-color);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .slider-btn:hover { background: var(--primary-color); color: #fff; }
-        .btn-prev { right: 100px; }
-        .btn-next { right: 40px; }
-
-        /* 하단 인디케이터 (Dots) */
-        .slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
-        .dot { width: 10px; height: 10px; border-radius: 50%; background: #ced4da; cursor: pointer; transition: 0.3s; }
-        .dot.active { background: var(--primary-color); width: 24px; border-radius: 5px; }
-
-        /* 3. 슬라이드 내부 컨텐츠 디자인 */
-        .project-title { font-size: 2rem; font-weight: 800; color: var(--primary-color); margin-bottom: 10px; letter-spacing: -0.5px; padding-right: 120px; }
-        .project-meta { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; display: block; }
+        /* 프로젝트 카드 영역 */
+        .card { background: var(--card-bg); border-radius: 12px; padding: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #e9ecef; }
         
+        .project-title { font-size: 2rem; font-weight: 800; color: var(--primary-color); margin-bottom: 10px; letter-spacing: -0.5px; }
+        .project-meta { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; display: block; }
         .project-desc { font-size: 1.05rem; margin-bottom: 30px; color: #333; line-height: 1.7; }
-
+        
         .info-box { background-color: #f8f9fa; border-left: 4px solid var(--primary-color); border-radius: 0 6px 6px 0; padding: 25px; margin-bottom: 35px; }
-        .info-box h5 { font-size: 1.1rem; margin-bottom: 15px; color: var(--primary-color); }
+        .info-box h5 { font-size: 1.1rem; margin-bottom: 15px; color: var(--primary-color); font-weight: 700; }
         
         .btn-live { display: inline-block; background-color: var(--primary-color); color: #fff; padding: 10px 24px; border-radius: 4px; text-decoration: none; font-weight: 600; margin-right: 10px; margin-bottom: 15px; font-size: 0.95rem; transition: background 0.2s; }
         .btn-live:hover { background-color: var(--accent-color); }
@@ -103,35 +95,61 @@
         
         .content-list { margin-left: 20px; font-size: 0.95rem; color: #444; }
         .content-list li { margin-bottom: 10px; }
+        .content-list strong { color: var(--primary-color); }
 
+        .architecture-flow { font-family: 'Consolas', monospace; background: #e9ecef; padding: 15px; border-radius: 4px; font-size: 0.9rem; margin-bottom: 20px; text-align: center; color: #212529; border: 1px solid #ced4da; font-weight: 600;}
+
+        /* 기술 스택 그리드 */
         .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
         .tech-category { background: #fff; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; }
         .tech-category h4 { font-size: 0.9rem; color: #495057; margin-bottom: 10px; font-weight: 700; }
         .tag { display: inline-block; background: #e9ecef; color: #343a40; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
 
-        /* 아코디언 및 코드 */
-        .accordion { background-color: #f1f3f5; color: var(--primary-color); cursor: pointer; padding: 15px; width: 100%; border: none; border-radius: 6px; text-align: left; font-size: 0.95rem; font-weight: 600; margin-top: 10px; transition: 0.2s; }
+        /* 아코디언 코드 영역 */
+        .accordion { background-color: #f1f3f5; color: var(--primary-color); cursor: pointer; padding: 15px 20px; width: 100%; border: none; border-radius: 6px; text-align: left; font-size: 1rem; font-weight: 700; margin-top: 15px; transition: 0.2s; }
         .accordion:hover { background-color: #e2e6ea; }
         .panel { padding: 0 15px; background-color: white; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.85rem; margin: 15px 0; overflow-x: auto; line-height: 1.5; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.85rem; margin: 15px 0; overflow-x: auto; line-height: 1.5; border: 1px solid #333;}
         .code-comment { color: #6a9955; }
         .code-keyword { color: #569cd6; }
         .code-string { color: #ce9178; }
 
+        @media (max-width: 1300px) {
+            .right-nav {
+                position: relative;
+                top: 0;
+                left: 0;
+                transform: none;
+                margin: 0 auto 30px auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 900px;
+                padding: 15px;
+            }
+            .right-nav-title { display: none; }
+            .right-nav a { padding: 5px 15px; }
+            .right-nav a:hover { padding-left: 15px; }
+        }
         @media (max-width: 768px) {
             .hero-title { font-size: 2.2rem; }
-            .slide { padding: 30px 20px; }
-            .btn-prev { right: 70px; top: 20px; }
-            .btn-next { right: 20px; top: 20px; }
-            .project-title { padding-right: 0; margin-top: 50px; font-size: 1.6rem; }
+            .card { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 우측 네비게이션 -->
+    <nav class="right-nav">
+        <div class="right-nav-title">Navigation</div>
+        <a href="#profile">Profile</a>
+        <a href="#project-haksik">학식목장 (Haksik-Mokjang)</a>
+        <a href="#project-jangbogo">장보고 (Jangbogo)</a>
+    </nav>
+
     <div class="container">
-        <!-- 1. 프로필 영역 -->
-        <header>
+        <!-- Profile Header -->
+        <header id="profile">
             <h1 class="hero-title">최진우</h1>
             <h2 class="hero-subtitle">Backend & Full-Stack Developer</h2>
             <div class="quote">단순한 기능 구현을 넘어, 트래픽과 데이터 무결성을 고민하며 측정 가능한 가치를 만듭니다.</div>
@@ -140,84 +158,75 @@
                 <span>Location: 서울 노원구</span>
                 <span>Email: your-email@gmail.com</span>
                 <span>Phone: 010-XXXX-XXXX</span>
-                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank">GitHub Repository</a>
                 <a href="#" target="_blank">Tech Blog</a>
             </div>
         </header>
 
-        <!-- 2. 프로젝트 슬라이더 영역 -->
-        <div class="slider-wrapper">
-            
-            <!-- 슬라이더 좌우 버튼 -->
-            <button class="slider-btn btn-prev" onclick="moveSlide(-1)">&#10094;</button>
-            <button class="slider-btn btn-next" onclick="moveSlide(1)">&#10095;</button>
-
-            <!-- 슬라이더 트랙 -->
-            <div class="slider-track" id="track">
+        <!-- Project: 학식목장 -->
+        <section id="project-haksik">
+            <div class="card">
+                <h3 class="project-title">학식목장 (Haksik-Mokjang)</h3>
+                <span class="project-meta">대학생 학식/맛집 커뮤니티 & 위치 기반 매칭 서비스 | 2026.05 ~ 2026.06 (5인 팀 프로젝트)</span>
                 
-                <!-- [슬라이드 1] 학식목장 -->
-                <article class="slide active">
-                    <h3 class="project-title">학식목장 (Haksik-Mokjang)</h3>
-                    <span class="project-meta">대학생 학식/맛집 커뮤니티 & 위치 기반 매칭 서비스 | 2026.05 ~ 2026.06</span>
+                <p class="project-desc">
+                    LLM과 LBS(위치 기반) 기술을 결합하여 대학가 주변의 학생 매칭과 지역 상권 활성화를 견인하는 하이퍼로컬 O2O 플랫폼입니다. 백엔드 리드로서 요구사항 분석, 데이터베이스 정규화 설계, 핵심 API 구현 및 단일 노드 서버 배포까지 전 과정을 주도했습니다.
+                </p>
+
+                <div class="info-box">
+                    <h5>Live Service & 데모 체험 안내</h5>
+                    <a href="http://여러분의-EC2-IP:8080" target="_blank" class="btn-live">웹사이트 접속</a>
+                    <a href="https://github.com/your-id/haksik-mokjang" target="_blank" class="btn-live btn-outline">GitHub 저장소</a>
                     
-                    <p class="project-desc">
-                        LLM과 LBS(위치 기반) 기술을 결합하여 대학가 주변의 학생 매칭과 지역 상권 활성화를 견인하는 하이퍼로컬 O2O 플랫폼입니다. 백엔드 리드로서 요구사항 분석, 데이터베이스 정규화 설계, 핵심 API 구현 및 단일 노드 서버 배포까지 전 과정을 주도했습니다.
-                    </p>
-
-                    <div class="info-box">
-                        <h5>Live Service & 데모 체험 안내</h5>
-                        <a href="http://여러분의-EC2-IP:8080" target="_blank" class="btn-live">웹사이트 접속</a>
-                        <a href="https://github.com/your-id/haksik-mokjang" target="_blank" class="btn-live btn-outline">GitHub 저장소</a>
-                        
-                        <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">* 테스트용 데모 계정 제공 (비밀번호 1234 공통)</p>
-                        <ul style="list-style: none; display: flex; gap: 15px; font-size: 0.9rem; margin-top: 5px;">
-                            <li><strong>일반유저:</strong> user01</li>
-                            <li><strong>매장점주:</strong> owner01</li>
-                            <li><strong>관리자:</strong> admin01</li>
-                        </ul>
-                    </div>
-
-                    <h4 class="section-sub">주요 담당 역할</h4>
-                    <ul class="content-list">
-                        <li><strong>기획 및 아키텍처:</strong> 기능명세서 기획, 21개 테이블 정규화 ERD 설계 및 EC2/Nginx/MariaDB 기반 인프라 구축</li>
-                        <li><strong>인증/알림:</strong> 도메인 파싱 기반 이메일 인증, ConcurrentHashMap & SSE 기반 하이브리드 실시간 알림 로직 구현</li>
-                        <li><strong>커뮤니티/기능:</strong> QueryDSL 동적 쿼리 모듈화, 대댓글(Self-Join) 알고리즘, 위치 기반(Haversine) 매칭 필터링</li>
-                        <li><strong>AI 모더레이션:</strong> Claude AI SDK 연동을 통한 신고 게시물 비동기 자동 검토 파이프라인 구축</li>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">* 테스트용 데모 계정 제공 (비밀번호 1234 공통)</p>
+                    <ul style="list-style: none; display: flex; gap: 15px; font-size: 0.9rem; margin-top: 5px;">
+                        <li><strong>일반유저:</strong> user01</li>
+                        <li><strong>매장점주:</strong> owner01</li>
+                        <li><strong>관리자:</strong> admin01</li>
                     </ul>
+                </div>
 
-                    <h4 class="section-sub">사용 기술 스택</h4>
-                    <div class="tech-grid">
-                        <div class="tech-category">
-                            <h4>Backend & DB</h4>
-                            <div class="tech-tags">
-                                <span class="tag">Java 21</span> <span class="tag">Spring Boot 3.5</span>
-                                <span class="tag">MariaDB</span> <span class="tag">QueryDSL 5.0</span>
-                            </div>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Real-time & AI</h4>
-                            <div class="tech-tags">
-                                <span class="tag">WebSocket</span> <span class="tag">SSE</span>
-                                <span class="tag">Claude AI SDK</span>
-                            </div>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Infra & Others</h4>
-                            <div class="tech-tags">
-                                <span class="tag">AWS EC2</span> <span class="tag">Nginx</span>
-                                <span class="tag">Naver Map API</span>
-                            </div>
+                <h4 class="section-sub">주요 담당 역할</h4>
+                <ul class="content-list">
+                    <li><strong>기획 및 아키텍처:</strong> 기능명세서 기획, 21개 테이블 정규화 ERD 설계 및 EC2/Nginx/MariaDB 기반 인프라 구축</li>
+                    <li><strong>인증/알림:</strong> 도메인 파싱 기반 이메일 인증, ConcurrentHashMap & SSE 기반 하이브리드 실시간 알림 로직 구현</li>
+                    <li><strong>커뮤니티/기능:</strong> QueryDSL 동적 쿼리 모듈화, 대댓글(Self-Join) 알고리즘, 위치 기반(Haversine) 매칭 필터링</li>
+                    <li><strong>AI 모더레이션:</strong> Claude AI SDK 연동을 통한 신고 게시물 비동기 자동 검토 파이프라인 구축</li>
+                </ul>
+
+                <h4 class="section-sub">사용 기술 스택</h4>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <h4>Backend & DB</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Java 21</span> <span class="tag">Spring Boot 3.5</span>
+                            <span class="tag">MariaDB</span> <span class="tag">QueryDSL 5.0</span>
                         </div>
                     </div>
+                    <div class="tech-category">
+                        <h4>Real-time & AI</h4>
+                        <div class="tech-tags">
+                            <span class="tag">WebSocket</span> <span class="tag">SSE</span>
+                            <span class="tag">Claude AI SDK</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Infra & Others</h4>
+                        <div class="tech-tags">
+                            <span class="tag">AWS EC2</span> <span class="tag">Nginx</span>
+                            <span class="tag">Naver Map API</span>
+                        </div>
+                    </div>
+                </div>
 
-                    <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
-                    <ul class="content-list">
-                        <li><strong>대용량 조회 최적화:</strong> 커뮤니티 조회 시 발생하는 풀 스캔 부하를 <code>lt(lastPostId)</code> 기반의 <strong>No-Offset 커서 페이징</strong>과 DTO Direct Projection으로 해결하여 DB I/O 극적 절감.</li>
-                        <li><strong>SSE 연결 안정화:</strong> 초기 503 에러 방지용 Dummy 이벤트 전송 및 Nginx <code>proxy_http_version 1.1</code> 설정을 통한 Keep-Alive 스트림 유지로 알림 유실률 0% 달성.</li>
-                    </ul>
+                <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
+                <ul class="content-list">
+                    <li><strong>대용량 조회 성능 극대화:</strong> 다중 조건 검색 시 발생하는 풀 스캔 부하를 방지하기 위해 <code>lt(lastPostId)</code> 기반의 <strong>No-Offset 페이징</strong>과 DTO Direct Projection 연계로 DB I/O를 극적으로 절감.</li>
+                    <li><strong>SSE 연결 안정성 확보:</strong> 초기 503 에러 방지용 Dummy 이벤트 전송 및 Nginx <code>proxy_http_version 1.1</code> 설정을 통한 Keep-Alive 스트림 유지로 알림 유실률 0% 달성.</li>
+                </ul>
 
-                    <button class="accordion">코드 확인: QueryDSL 성능 최적화 로직</button>
-                    <div class="panel">
+                <button class="accordion">코드 확인: QueryDSL 성능 최적화 구현부</button>
+                <div class="panel">
 <pre><code><span class="code-comment">// Entity 조회가 아닌 DTO Direct Projection 및 No-Offset을 통한 DB I/O 최적화</span>
 <span class="code-keyword">public</span> List&lt;PostListResponse&gt; searchPosts(BoardType boardType, Long schoolId, PostCategory category, 
                                           String keyword, Long lastPostId, <span class="code-keyword">int</span> pageSize, String loginId) {
@@ -240,75 +249,95 @@
         .limit(pageSize)
         .fetch();
 }</code></pre>
-                    </div>
-                </article>
-
-                <!-- [슬라이드 2] 두 번째 프로젝트 (준비중) -->
-                <article class="slide">
-                    <h3 class="project-title">두 번째 프로젝트 (진행 예정)</h3>
-                    <span class="project-meta">개발 기간 표기 예정 | 참여 인원 표기 예정</span>
-                    
-                    <p class="project-desc">
-                        현재 기획 및 아키텍처 설계 단계에 있는 프로젝트입니다. 신규 비즈니스 도메인 및 새로운 기술 스택을 도입하여 시스템 안정성과 대용량 트래픽 처리를 실험할 예정입니다.
-                    </p>
-
-                    <div class="info-box">
-                        <h5>업데이트 예정 사항</h5>
-                        <ul class="content-list" style="margin-bottom: 0;">
-                            <li><strong>신규 도메인 설계:</strong> 비즈니스 요구사항에 맞춘 ERD 정규화 모델링</li>
-                            <li><strong>아키텍처 확장:</strong> MSA 구조 또는 Redis 캐싱을 적극 활용한 성능 최적화</li>
-                            <li><strong>문제 해결 사례:</strong> 개발 단계에서 마주할 멀티스레드 및 트랜잭션 동시성 제어 해결 과정</li>
-                        </ul>
-                    </div>
-                </article>
-
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- 하단 인디케이터 (현재 페이지 표시) -->
-        <div class="slider-dots" id="dots">
-            <div class="dot active" onclick="setSlide(0)"></div>
-            <div class="dot" onclick="setSlide(1)"></div>
-        </div>
+        <!-- Project: 장보고 -->
+        <section id="project-jangbogo">
+            <div class="card">
+                <h3 class="project-title">장보고 (Jangbogo)</h3>
+                <span class="project-meta">냉장고 재료 기반 레시피 추천 & 사용자 커뮤니티 플랫폼 | 2026.07 ~ 2026.08</span>
+                
+                <p class="project-desc">
+                    자취생 및 1인 가구를 위해 냉장고 속 식재료 기반의 레시피 추천 및 식재료 공유 커뮤니티를 제공하는 O2O 백엔드 서비스입니다. <strong>커뮤니티 모듈과 관리자(Admin) 모듈</strong>의 설계를 전담하며, 이종 데이터(공공 API & UGC) 통합과 대시보드 통계 집계 쿼리를 집중 최적화했습니다.
+                </p>
+
+                <div class="info-box">
+                    <h5>Repository & 담당 역할</h5>
+                    <a href="https://github.com/eokeon/Jangbogo" target="_blank" class="btn-live btn-outline" style="margin-bottom: 0;">GitHub 저장소</a>
+                    <p style="margin-top: 15px; font-size: 0.95rem; color: #555;">
+                        * <strong>담당 파트:</strong> 커뮤니티 도메인 전체 (유저 작성 레시피, 스크랩, 게시글), 관리자 도메인 (대시보드 통계, API 동기화 로그, 신고/블라인드)
+                    </p>
+                </div>
+
+                <h4 class="section-sub">주요 담당 역할 & 성과</h4>
+                <ul class="content-list">
+                    <li><strong>이종(異種) 레시피 데이터 통합 풀 구축:</strong> 식품안전나라 공공 API 데이터와 커뮤니티 유저 작성 레시피(UGC)의 상이한 JSON 구조를 단일 표준 DTO(<code>RecipeMatchingDto</code>)로 표준화하여 추천 엔진 통합 연동.</li>
+                    <li><strong>커뮤니티 & 스크랩 도메인 연동:</strong> 유저가 작성한 레시피 게시글 등록(Multipart Form) 및 타 유저의 레시피를 내 냉장고/레시피북으로 수집하는 <code>SavedRecipe</code> 비즈니스 로직 설계.</li>
+                    <li><strong>관리자 대시보드 통계 설계:</strong> 일별 신규 가입자, 외부 API 동기화 누적 건수, OCR 처리 성공률 등 서비스 핵심 지표를 한눈에 모니터링할 수 있는 Admin 전용 통계 API 구현.</li>
+                    <li><strong>안전한 Git Branch 협업 전략:</strong> 메인 <code>develop</code> 브랜치 병합 시 기존 메서드 하위 호환성을 보존하고, 통합 테스트 브랜치를 별도 운영하여 병합 충돌 리스크 제로화 달성.</li>
+                </ul>
+
+                <h4 class="section-sub">사용 기술 스택</h4>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <h4>Backend & Framework</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Java 21</span> <span class="tag">Spring Boot 3.5</span>
+                            <span class="tag">Spring Data JPA</span> <span class="tag">MariaDB</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>AI & External API</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Spring AI</span> <span class="tag">식품안전나라 API</span>
+                            <span class="tag">Google Vision OCR</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Architecture & Collaboration</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Git Flow</span> <span class="tag">Spring Security</span>
+                            <span class="tag">JWT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="section-sub">핵심 문제 해결 (Troubleshooting)</h4>
+                <ul class="content-list">
+                    <li><strong>외부 API와 내부 데이터 표준화 (어댑터 패턴 응용):</strong> 공공 API의 비표준 식별자와 내부 DB 구조 불일치 문제를 해결하기 위해 공통 <code>RecipeMatchingDto</code>를 정의. API 파싱 모듈과 DB 조회 모듈을 <strong>투트랙(Two-Track) 병합 구조</strong>로 설계하여 매칭 알고리즘의 결합도를 획기적으로 낮춤.</li>
+                    <li><strong>브랜치 병합 시 하위 호환성 파괴 방지:</strong> 커뮤니티 모듈 병합 시 기존 서비스 코드가 깨지는 것을 방지하기 위해 메서드 시그니처 껍데기를 보존하는 오버로딩(Overloading) 기법을 적용하여 메인 서버 장애 없이 무중단 통합 완료.</li>
+                </ul>
+
+                <button class="accordion">코드 확인: 이종 데이터(API + DB) 투트랙 병합 로직</button>
+                <div class="panel">
+<pre><code><span class="code-comment">// 외부 API와 내부 커뮤니티 DB 레시피를 하나의 통합 규격(RecipeMatchingDto)으로 합치는 통합 메서드</span>
+<span class="code-keyword">public</span> List&lt;RecipeMatchingDto&gt; getMatchedRecipes(String mainIngredient, List&lt;String&gt; userFridgeIngredients, 
+                                                 List&lt;String&gt; userAllergies, Long memberId) {
+    <span class="code-comment">// Track 1: 외부 공공 API 검색 및 표준 DTO 변환</span>
+    List&lt;RecipeMatchingDto&gt; apiMatchedList = getMatchedFromApi(mainIngredient, userFridgeIngredients, userAllergies);
+    
+    <span class="code-comment">// Track 2: 내부 DB 유저 스크랩 레시피 검색 및 표준 DTO 변환</span>
+    List&lt;RecipeMatchingDto&gt; dbMatchedList = getMatchedFromDb(mainIngredient, userFridgeIngredients, userAllergies, memberId);
+
+    <span class="code-comment">// 두 파트의 결과를 하나의 추천 풀로 통합 후 일치율(MatchRate) 순 정렬</span>
+    List&lt;RecipeMatchingDto&gt; finalList = <span class="code-keyword">new</span> ArrayList&lt;&gt;();
+    finalList.addAll(apiMatchedList);
+    finalList.addAll(dbMatchedList);
+
+    <span class="code-keyword">return</span> finalList.stream()
+            .sorted((r1, r2) -&gt; Double.compare(r2.getMatchRate(), r1.getMatchRate()))
+            .collect(Collectors.toList());
+}</code></pre>
+                </div>
+            </div>
+        </section>
 
     </div>
 
-    <!-- 스크립트 제어 -->
+    <!-- 스크립트: 아코디언 제어 -->
     <script>
-        // 1. 슬라이더 로직
-        let currentIndex = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-        const track = document.getElementById('track');
-
-        function moveSlide(direction) {
-            currentIndex += direction;
-            if (currentIndex < 0) currentIndex = slides.length - 1;
-            if (currentIndex >= slides.length) currentIndex = 0;
-            updateSlider();
-        }
-
-        function setSlide(index) {
-            currentIndex = index;
-            updateSlider();
-        }
-
-        function updateSlider() {
-            // X축 이동 (각 슬라이드가 100% width를 가짐)
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            
-            // 활성화 상태 토글 (투명도 조절용)
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('active', i === currentIndex);
-            });
-            
-            // 점(Dot) 색상 변경
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentIndex);
-            });
-        }
-
-        // 2. 아코디언 로직
         var acc = document.getElementsByClassName("accordion");
         for (var i = 0; i < acc.length; i++) {
             acc[i].addEventListener("click", function() {
